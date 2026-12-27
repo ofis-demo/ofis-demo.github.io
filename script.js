@@ -39,6 +39,7 @@
       if (acik) n.setAttribute('aria-current', 'true');
       else n.removeAttribute('aria-current');
     });
+    body.classList.toggle('son-slayt', i === slaytlar.length - 1);
     if (sayi) sayi.textContent = iki(i + 1);
     if (duyuru) {
       var ad = slaytlar[i].getAttribute('aria-label') || '';
@@ -136,6 +137,45 @@
     var h = adrestenOku();
     if (h !== null) goster(h, { kaydet: false });
   });
+
+  // 6) Sağdaki randevu formu: alanları toplar, talebi WhatsApp mesajı olarak hazırlar
+  var form = document.getElementById('randevu-form');
+  if (form) {
+    var tarihInput = form.querySelector('input[name="tarih"]');
+    if (tarihInput) {
+      var bugun = new Date();
+      tarihInput.min = bugun.getFullYear() + '-' + iki(bugun.getMonth() + 1) + '-' + iki(bugun.getDate());
+    }
+    var formNot = document.getElementById('randevu-not');
+    function formNotu(metin) {
+      if (!formNot) return;
+      formNot.hidden = false;
+      formNot.textContent = metin;
+      if (formNot.focus) formNot.focus({ preventScroll: true });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = new FormData(form);
+      var hizmet = String(d.get('hizmet') || '').trim();
+      var tarih = String(d.get('tarih') || '').trim();
+      var saat = String(d.get('saat') || '').trim();
+      var ad = String(d.get('ad') || '').trim();
+      var tel = String(d.get('telefon') || '').trim();
+      if (!hizmet || !tarih || !saat || !ad || !tel) {
+        formNotu('Lütfen hizmet, tarih, saat, ad ve telefon alanlarını doldurun.');
+        return;
+      }
+      var wa = String(form.getAttribute('data-wa') || '').replace(/\D/g, '');
+      if (!wa) {
+        formNotu('Bu bir örnek sayfadır. Gerçek sitede randevu talebi işletmenin WhatsApp numarasına gönderilir.');
+        return;
+      }
+      var mesaj = 'Merhaba, randevu almak istiyorum.' +
+        '\nHizmet: ' + hizmet + '\nTarih: ' + tarih + '\nSaat: ' + saat + '\nAd: ' + ad + '\nTelefon: ' + tel;
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(mesaj), '_blank', 'noopener');
+      formNotu('WhatsApp açılıyor. Açılmazsa WhatsApp uygulamasından yazabilirsiniz.');
+    });
+  }
 
   goster(adrestenOku() || 0, { kaydet: false });
 })();

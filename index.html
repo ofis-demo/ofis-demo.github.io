@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Ofis — Örnek ve Canlı Siteler</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--lacivert:#0f2740;--mavi:#2a6fb0;--altin:#ffb84d;--zemin:#f1f4f8;--kart:#fff;--cizgi:#dde4ec;--gri:#5a6a7a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--zemin);color:#1b2530;font-size:16px;line-height:1.6}
+.ust{background:linear-gradient(120deg,#0c2033,#173f63);color:#fff;padding:22px 0}
+.ust-ic{max-width:680px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--altin);color:var(--lacivert);display:grid;place-items:center;font:800 22px Georgia,serif}
+.ust h1{margin:0;font-size:21px;line-height:1.2}
+.ust p{margin:2px 0 0;color:#a9c0d6;font-size:13px}
+main{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:grid;gap:14px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,39,64,.04)}
+.kart h2{margin:0 0 6px;font-size:19px;color:var(--lacivert)}
+.kart p{margin:0 0 14px;color:#33475b;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:11px;background:var(--lacivert);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{filter:brightness(.95)}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.liste li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--cizgi);border-radius:11px;color:var(--lacivert);font-weight:700;text-decoration:none;background:#f8fafc}
+.liste li a:hover{background:#eef4fa;border-color:#b9d3ea}
+.liste li a::after{content:"→";color:var(--mavi)}
+.liste li.bos{color:var(--gri);font-size:14.5px;padding:4px 0}
+.dipnot{color:#6a7a8a;font-size:12.5px;text-align:center;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="ust-ic">
+    <span class="logo">D</span>
+    <div><h1>Dijital Ofis</h1><p>Web sitesi örnekleri ve yayındaki siteler</p></div>
+  </div>
+</header>
+<main>
+  <section class="kart">
+    <h2>Örnek site</h2>
+    <p>İşletmeler için hazırladığımız örnek kuaför sitesi. Filigranlıdır; satın alınınca kaldırılır.</p>
+    <a class="btn" href="tanitim/">Örnek siteyi aç →</a>
+  </section>
+  <section class="kart">
+    <h2>Yayındaki siteler</h2>
+    <ul class="liste">
+      <li><a href="https://ofis-demo.github.io/ornek-kuafor-deneme/">Örnek Kuaför (Deneme)</a></li>
+      <li><a href="https://ofis-demo.github.io/ornek-berber-deneme/">Örnek Berber (Deneme)</a></li>
+    </ul>
+  </section>
+  <p class="dipnot">Bu sayfa otomatik güncellenir.</p>
+</main>
+</body>
+</html>
